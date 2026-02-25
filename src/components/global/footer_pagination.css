@@ -1,0 +1,174 @@
+/* PAGINATION */
+.pagination {
+  /* 1. FIXATION EN BAS */
+  flex-shrink: 0;           /* Empêche la pagination de s'écraser ou de disparaître */
+  position: relative;       /* Pour le z-index */
+  z-index: 20;              /* Passe au-dessus du contenu du tableau si nécessaire */
+  background: #ffffff;      /* Fond opaque indispensable pour ne pas voir le texte défiler derrière */
+  
+  /* 2. LAYOUT & ALIGNEMENT */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;             /* Hauteur fixe pour une stabilité parfaite */
+  padding: 0 15px;          /* Padding horizontal uniquement (la hauteur gère le vertical) */
+  
+  /* 3. STYLE & BORDURES */
+  border-top: 1px solid var(--border-gray);
+  font-size: 13px;
+  color: var(--text-main);
+  
+  /* 4. ATTENTION : Pas de margin-top ici ! */
+  margin-top: 0; 
+}
+
+
+.page-sur {
+  min-width: fit-content;
+}
+
+.page-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px; 
+}
+
+/* Groupe pour le sélecteur de lignes */
+.lignes-par-page {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 8px;
+  border-right: 1px solid var(--border-gray); /* Petit séparateur vertical */
+  margin-left: 10px;
+  padding-right: 16px;
+}
+
+.lignes-par-page select {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-gray);
+  background: white;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Boutons Précédent / Suivant */
+.page-btn{
+  background: white;
+  border: 1px solid var(--border-gray);
+  padding: 6px 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.page-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--text-main);
+}
+
+.page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Groupe des numéros de page */
+.page-numbers-group {
+  display: flex;
+  gap: 4px;
+}
+
+.page-num {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid var(--border-gray);
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.page-num.active {
+  background: var(--bg-hover); /* Votre variable */
+  color: var(--blue-primary);   /* Votre variable */
+  border-color: var(--blue-primary);
+  font-weight: bold;
+}
+
+.page-num:hover:not(.active) {
+  border-color: var(--blue-primary);
+  background: #f0f7ff; /* Un bleu très léger pour le hover */
+}
+
+@media (max-width: 768px) {
+  .pagination {
+    height: auto;
+    padding: 10px;
+    flex-direction: row; /* On garde l'alignement horizontal */
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  /* 1. Affichage compact "1 / 8" */
+  .page-sur {
+    font-weight: bold;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  
+  /* On retire le texte "Page" et "sur" pour ne garder que les chiffres si tu veux via JS */
+  /* Sinon, on réduit juste la taille ici */
+
+  .page-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+  }
+
+  /* 2. Style du sélecteur "Row v" */
+  .lignes-par-page {
+    display: flex;
+    align-items: center;
+  }
+
+  .lignes-par-page span {
+    display: none;
+  }
+
+  .filter-select {
+    padding: 4px 20px 4px 8px; /* Plus petit pour mobile */
+    font-size: 12px;
+    height: 32px;
+  }
+
+  /* 3. Masquage des numéros de page (1, 2, 3...) */
+  .page-numbers-group {
+    display: none !important;
+  }
+
+  /* 4. Boutons Précédent / Suivant compacts */
+  .page-btn {
+    padding: 6px 8px;
+    font-size: 11px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Optionnel : cacher le texte Précédent/Suivant pour ne garder que les icônes sur très petit écran */
+  @media (max-width: 480px) {
+    .precedent-table,
+    .suivant-table {
+       display: none;
+    }
+  }
+}

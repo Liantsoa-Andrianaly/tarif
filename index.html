@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="http://151.80.234.242:3006/api/public/dl/jQT4bq5Y" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RapidOps</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- ---------- Pour configuration WebEngine ------------ -->
+    <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+    <script>
+      new QWebChannel(qt.webChannelTransport, function(channel) {
+          window.qtBridge = channel.objects.qtBridge;
+      });
+    </script>
+    <!-- ---------------------------------------------------- -->
+  </body>
+</html>

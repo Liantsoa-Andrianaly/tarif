@@ -1,0 +1,269 @@
+@media (max-width: 768px) {
+  /* 1. Réorientation du layout principal */
+  .layout {
+    flex-direction: column;
+  }
+
+  .profile-media-query {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .profile-media-query img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+  }
+
+  /* 2. Transformation de la sidebar en barre horizontale */
+  .sidebar {
+    width: 100% !important;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-gray);
+    overflow: hidden; /* Empêche tout débordement parasite */
+  }
+
+  /* 3. Nettoyage des éléments encombrants */
+  .sidebar-footer, 
+  .logo-text, 
+  .user-info, 
+  .collapse-toggle, 
+  .sidebar-nav li span {
+    display: none !important;
+  }
+
+  .sidebar-top {
+    margin-bottom: 0;
+    flex-shrink: 0; /* Le logo ne doit pas s'écraser */
+  }
+
+  .logo-section {
+    display: none;
+  }
+
+  /* 4. Conteneur de navigation avec position relative pour les flèches */
+  .sidebar-nav {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* 5. La liste scrollable */
+  .sidebar-nav ul {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    padding: 5px 25px; /* Espace pour les flèches */
+    margin: 0;
+    list-style: none;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+  }
+
+  .sidebar-nav ul::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+
+  .sidebar-nav li {
+    flex-shrink: 0; /* INDISPENSABLE pour forcer le scroll */
+    padding: 10px;
+    margin-bottom: 0;
+    background: var(--bg-hover);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 6. SYSTÈME DE FLÈCHES (Pseudo-éléments) */
+  .sidebar-nav::before,
+  .sidebar-nav::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    font-weight: bold;
+    color: var(--blue-primary);
+    opacity: 0; /* Caché par défaut */
+  }
+
+  /* Flèche Gauche avec dégradé */
+  .sidebar-nav::before {
+    content: '←';
+    left: 0;
+    background: linear-gradient(to right, white 70%, transparent);
+  }
+
+  /* Flèche Droite avec dégradé */
+  .sidebar-nav::after {
+    content: '→';
+    right: 0;
+    background: linear-gradient(to left, white 70%, transparent);
+  }
+
+/* 7. ÉTATS DE VISIBILITÉ DYNAMIQUES */
+  
+  /* Cas "none" : On cache tout si le contenu tient dans l'écran */
+  .sidebar-nav.none::before,
+  .sidebar-nav.none::after {
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  /* Au début : seule la flèche droite est visible pour inviter à scroller */
+  .sidebar-nav.left::before { opacity: 0; }
+  .sidebar-nav.left::after { opacity: 1; }
+  
+  /* Au milieu : les deux flèches sont visibles */
+  .sidebar-nav.middle::before, 
+  .sidebar-nav.middle::after { opacity: 1; }
+  
+  /* À la fin : seule la flèche gauche est visible pour inviter à revenir */
+  .sidebar-nav.right::before { opacity: 1; }
+  .sidebar-nav.right::after { opacity: 0; }
+
+  /* 8. Ajustement de la zone de contenu principale */
+  .main-container {
+    height: calc(100vh - 65px); /* Hauteur écran moins hauteur sidebar mobile */
+  }
+
+  .header-title-row {
+    align-items: center;
+    font-size: small;
+  }
+  .header-title-row  h1{
+    font-size: 25px;
+  }
+
+  .profile-viewer {
+    position: absolute;
+    top: 60px; /* Ajuster selon la hauteur de ton header */
+    right: 20px;
+    width: 240px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border-gray);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    padding: 12px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    animation: fadeInDown 0.2s ease-out;
+  }
+
+  /* Animation d'apparition */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .viewer-user-details {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .viewer-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .viewer-email {
+    font-size: 13px;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .viewer-divider {
+    height: 1px;
+    background: var(--border-gray);
+    margin: 10px 0;
+  }
+
+  .logout-button-viewer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 8px;
+    border: none;
+    background: none;
+    border-radius: 8px;
+    color: #ef4444; /* Rouge élégant */
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+  }
+
+  .logout-button-viewer:hover {
+    background: #fef2f2; /* Rouge très clair au survol */
+    transform: translateX(3px); /* Petit effet de glissement */
+  }
+
+  .logout-button-viewer span {
+    flex: 1;
+    text-align: left;
+  }
+
+  /* GESTION SUBTAB */
+  .tabs-bar {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding: 10px 0;
+    
+    /* --- ACTIVATION DU SCROLL HORIZONTAL --- */
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap; /* Empêche les boutons de passer à la ligne */
+    
+    /* Masquage de la barre de défilement (Scrollbar) */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    
+    /* Pour un défilement fluide au clic ou au doigt */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; 
+  }
+
+  /* Masquage scrollbar pour Chrome/Safari */
+  .tabs-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    flex-shrink: 0; /* INDISPENSABLE : empêche les boutons de rétrécir */
+    padding: 8px 16px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab.active {
+    color: var(--blue-primary);
+  }
+}

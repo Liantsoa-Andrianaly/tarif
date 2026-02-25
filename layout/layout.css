@@ -1,0 +1,265 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 280px;
+  background: white;
+  border-right: 1px solid var(--border-gray);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  transition: width 0.3s ease;
+}
+
+.sidebar.collapsed {
+  width: 85px;
+}
+
+.collapse-toggle {
+  border: none;
+  background: none;
+}
+
+.collapse-toggle:hover {
+  cursor: pointer;
+}
+
+.sidebar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-box {
+  width: 25px;  /* Taille fixe pour le conteneur */
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Empêche l'image de déborder */
+  border-radius: 6px; /* Optionnel : pour garder le look carré arrondi */
+}
+
+.sidebar-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Garde les proportions de ton image sans l'écraser */
+  display: block;
+}
+
+/* Si tu veux une petite animation si c'est un PNG statique au survol */
+.sidebar-logo-img:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
+
+.logo-text {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--blue-primary);
+}
+
+.sidebar-nav ul {
+  list-style: none;
+}
+
+.sidebar-nav li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  color: var(--text-gray);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.sidebar-nav li.active {
+  background: var(--grey-light);
+  color: var(--blue-primary);
+}
+
+.sidebar-nav li:hover:not(.active) {
+  background: var(--grey-light);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 10px 0px;
+  border-top: 1px solid var(--border-gray);
+}
+
+.sidebar-footer:hover {
+  cursor: pointer;
+  background: var(--bg-gray);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-profile img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.email {
+  font-size: 11px;
+  color: var(--text-gray);
+}
+
+/* MAIN CONTENT */
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: white;
+  padding: 20px 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.header-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.bell-container {
+  position: relative;
+  color: var(--text-gray);
+  cursor: pointer;
+}
+
+.notif-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.tabs-bar {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--border-gray);
+  margin-top: 24px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 12px 4px;
+  color: var(--text-gray);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+}
+
+.tab.active {
+  color: var(--blue-primary);
+}
+
+.tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--blue-primary);
+}
+
+/* 1. Le conteneur qui enveloppe soit ton tableau, soit ton message vide */
+.content-body {
+  flex: 1;             /* Prend tout l'espace vertical restant */
+  display: flex;       /* Devient lui-même un conteneur flex */
+  flex-direction: column;
+  padding: 20px;
+  min-height: 0;       /* Permet le défilement interne si nécessaire */
+}
+
+/* 2. Ton bloc de message vide */
+.empty-content {
+  flex: 1;              /* Force le bloc à s'étirer sur toute la hauteur restante */
+  display: flex;
+  justify-content: center; /* Centre horizontalement */
+  align-items: center;     /* Centre verticalement */
+  width: 100%;
+  
+  background-color: #f8fafc; 
+  border: 2px dashed #e2e8f0;
+  border-radius: 12px;
+  /* Retirer height: 100% si flex: 1 est utilisé, c'est plus flexible */
+}
+
+.empty-card {
+  text-align: center;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px; /* Espace entre l'icône, le titre et le texte */
+}
+
+.empty-card h3 {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 1.5rem;
+}
+
+.empty-card p {
+  font-size: 1.1rem;
+  color: var(--text-gray);
+  margin: 0;
+}

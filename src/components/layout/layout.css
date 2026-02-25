@@ -1,0 +1,332 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.profile-media-query {
+  display: none;
+  cursor: pointer;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 250px;
+  background: white;
+  border-right: 1px solid var(--border-gray);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  transition: width 0.3s ease;
+}
+
+.sidebar.collapsed {
+  width: 85px;
+}
+
+.collapse-toggle {
+  border: none;
+  background: none;
+}
+
+.collapse-toggle:hover {
+  cursor: pointer;
+}
+
+.sidebar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-box {
+  width: 50px;  /* Taille fixe pour le conteneur */
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Empêche l'image de déborder */
+  border-radius: 6px; /* Optionnel : pour garder le look carré arrondi */
+}
+
+.sidebar-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Garde les proportions de ton image sans l'écraser */
+  display: block;
+}
+
+/* Si tu veux une petite animation si c'est un PNG statique au survol */
+.sidebar-logo-img:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
+
+.logo-text {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--blue-primary);
+}
+
+.sidebar-nav ul {
+  list-style: none;
+}
+
+.sidebar-nav li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.sidebar-nav li.active {
+  background: var(--bg-hover);
+  color: var(--blue-primary);
+}
+
+.sidebar-nav li:hover:not(.active) {
+  background: var(--bg-hover);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 10px 0px;
+  border-top: 1px solid var(--border-gray);
+}
+
+.sidebar-footer:hover {
+  cursor: pointer;
+  background: var(--bg-hover);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-profile img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.email {
+  font-size: 11px;
+  color: var(--text-main);
+}
+
+/* MAIN CONTENT */
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: white;
+  padding: 20px 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0px;
+}
+
+.header-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.bell-container {
+  display: flex;
+  position: relative;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.notif-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.tabs-bar {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--border-gray);
+  margin-top: 10;
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 12px 4px;
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+}
+
+.tab.active {
+  color: var(--blue-primary);
+}
+
+.tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--blue-primary);
+}
+
+/* 1. Le conteneur qui enveloppe soit ton tableau, soit ton message vide */
+.content-body {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  
+  flex: 1;             /* Prend tout l'espace restant dans le parent flex */
+  min-height: 0;       /* INDISPENSABLE : permet au contenu de scroller au lieu de pousser le parent */
+  overflow-y: auto;    /* Active le scroll si le contenu dépasse la hauteur dispo */
+  
+  background-color: white;
+}
+
+.table-wrapper table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #f8fafc; /* Couleur claire pour le header */
+  box-shadow: inset 0 -1px 0 var(--border-gray); /* Simule la bordure du bas */
+}
+
+/* 2. Ton bloc de message vide */
+.empty-content {
+  flex: 1;              /* Force le bloc à s'étirer sur toute la hauteur restante */
+  display: flex;
+  justify-content: center; /* Centre horizontalement */
+  align-items: center;     /* Centre verticalement */
+  width: 100%;
+  
+  background-color: white; 
+  border: 2px dashed #e2e8f0;
+  border-radius: 12px;
+  /* Retirer height: 100% si flex: 1 est utilisé, c'est plus flexible */
+}
+
+/* Boutons Précédent / Suivant */
+.btn-retour-dashboard {
+  background: white;
+  border: 1px solid var(--border-gray);
+  padding: 6px 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-retour-dashboard :hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--text-main);
+}
+
+.btn-retour-dashboard :disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.empty-card {
+  text-align: center;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px; /* Espace entre l'icône, le titre et le texte */
+}
+
+.empty-card h3 {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 1.5rem;
+}
+
+.empty-card p {
+  font-size: 1.1rem;
+  color: var(--text-main);
+  margin: 0;
+}
+
+
+.logout-icon {
+  color: #94a3b8; /* Couleur grise par défaut (slate-400) */
+  transition: all 0.2s ease-in-out;
+}
+
+.logout-icon:hover {
+  color: #ef4444; /* Rouge (red-500) au survol pour signaler la sortie */
+  transform: scale(1.2); /* S'agrandit légèrement */
+  filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.3)); /* Petit halo rouge */
+}
+
+.logout-icon:active {
+  transform: scale(0.95); /* Effet d'enfoncement au clic */
+}
+
+.name {
+  display: inline-block;      /* nécessaire pour text-overflow */
+  max-width: 150px;           /* largeur max que tu veux */
+  white-space: nowrap;        /* pas de retour à la ligne */
+  overflow: hidden;           /* cache le texte qui dépasse */
+  text-overflow: ellipsis;    /* ajoute "..." à la fin */
+  vertical-align: middle;     /* optionnel pour alignement */
+}

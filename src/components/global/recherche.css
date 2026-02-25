@@ -1,0 +1,28 @@
+.search-box {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--border-gray);
+  padding: 8px 14px;
+  border-radius: 8px;
+  width: 320px;
+  min-width: 200px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  margin-left: 10px;
+  width: 100%;
+  font-size: 14px;
+}
+
+.search-box input:focus {
+  border-color: var(--blue-primary);
+}
+
+/*
+.search-icon {
+
+}
+*/

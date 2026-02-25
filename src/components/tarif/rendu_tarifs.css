@@ -1,0 +1,333 @@
+/* --- LAYOUT PRINCIPAL (APP CONTAINER) --- */
+
+.transport-app {
+  display: flex;
+  flex: 1;                 /* Prend tout l'espace sous le header */
+  flex-direction: column;
+  overflow-y: auto;        /* Active le scroll vertical ici uniquement */
+  height: calc(100vh - 150px); /* Hauteur fixe : Écran moins le Header global */
+  overflow: hidden; /* Empêche la page entière de scroller */
+}
+
+.content-inner-tarif {
+  display: flex;
+  flex-direction: column;
+  flex: 1;           /* Prend tout l'espace disponible */
+  min-height: 0;     /* CRUCIAL pour permettre le scroll interne */
+}
+
+.transport-header-inline {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center; /* CHANGE CECI (était 'start') */
+  justify-content: space-between;
+  gap: 2rem;
+  z-index: 100;
+  overflow: auto;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: max-content;
+}
+
+.count-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  border: 1px solid var(--border-light);
+}
+
+.icon-wrapper-small {
+  border-radius: 8px;
+  display: flex;
+}
+
+.header-filters-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1; /* Permet aux filtres de prendre l'espace disponible */
+  justify-content: flex-end; /* Aligne les inputs vers la droite */
+  max-width: 600px; /* Évite que les inputs soient trop larges */
+  padding-bottom: 10px;
+}
+
+.empty-results-tarif {
+  display: flex;
+  flex-direction: column;   /* Aligne l'icône et le texte verticalement */
+  align-items: center;      /* Centre horizontalement */
+  justify-content: center;  /* Centre verticalement */
+  
+  /* Important : pour le centrage vertical dans le scrollable-content */
+  min-height: 300px;        /* Hauteur minimum pour ne pas coller au haut */
+  width: 100%;              /* Prend toute la largeur */
+  height: 100%;             /* Prend toute la hauteur du parent disponible */
+  
+  text-align: center;
+  color: var(--text-light);
+  gap: 1rem;                /* Espace entre l'icône et le message */
+}
+
+/* Optionnel : style du texte */
+.empty-results-tarif p {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* --- GRILLE DE CARTES --- */
+
+.tarifs-grid {
+  display: grid;
+  overflow: auto;
+  /* Crée 3 colonnes de largeur égale (1 fraction chacune) */
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 0.9rem; /* Espace entre les cartes */
+  width: 100%;
+  padding-top: 5px;
+  padding-bottom: 15px;
+}
+
+.tarif-card {
+  background: #ebf1f8;
+  border: 1px solid var(--border-light);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+}
+
+
+.card-bg-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Centrage parfait */
+  color: gainsboro; /* Gris très pâle (ajuster selon votre thème) */
+  z-index: -1; /* Derrière tout le contenu */
+  pointer-events: none; /* L'icône est "fantôme", on clique à travers */
+  opacity: 0.7; /* Subtilité */
+}
+
+.card-bg-icon svg {
+  width: 90px;
+  height: 90px;
+}
+
+.tarif-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--blue-primary);
+}
+
+/* Header de la carte */
+.card-header {
+  /* Bleu très clair vers blanc transparent */
+  border-top-right-radius: 12px;
+  border-top-left-radius: 12px;
+  height: 100%;
+}
+
+.badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.badge-blue { background: var(--primary-light); color: var(--blue-primary); }
+.badge-gold { font-size: x-large;}
+
+.route-display {
+  display: flex;
+  align-items: center; /* Aligne verticalement la flèche et les blocs de texte */
+  justify-content: space-between; /* Pousse le badge à l'extrémité droite */
+  width: 100%;
+  gap: 8px;
+  padding: 10px;
+}
+
+.location-step {
+  display: flex;
+  flex-direction: column; /* Force le texte à aller à la ligne si multi-mots */
+  max-width: 120px;       /* Limite la largeur pour forcer le retour à la ligne comme sur l'image */
+  line-height: 1.2;
+}
+
+.city-text {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  word-wrap: break-word;   /* Coupe les mots trop longs si besoin */
+  color: #1e293b;
+}
+
+/* Style spécifique pour le badge "classe A" à droite */
+.badge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* Aligne le texte du badge à droite */
+  min-width: fit-content;
+  color: #ef4444; /* Ton var(--danger) */
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.card-body {
+  padding: 12px 15px;
+  background-color: #7bade02c; 
+  border-radius: 0 0 12px 12px;
+}
+
+.weight-price {
+  display: flex;
+  align-items: center; 
+  justify-content: space-between;
+}
+
+/* Bloc Gauche : Icône + Texte Poids */
+.weight-container {
+  display: flex;
+  align-items: center; /* Centre l'icône verticalement par rapport au texte */
+  gap: 12px;           /* Espace propre entre icône et texte */
+}
+
+.package-icon-box {
+  display: flex;
+  align-items: center;
+  color: #94a3b8;      /* Gris bleuté de l'image */
+}
+
+.weight-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.weight-text small { 
+  color: #94a3b8; 
+  font-size: 0.55rem; 
+  text-transform: uppercase; 
+  font-weight: 700;
+}
+
+.weight-text p { 
+  font-size: 13px; /* Légèrement plus grand pour la lisibilité */
+  margin: 0; 
+  font-weight: 800; 
+  color: #1e293b; 
+}
+
+/* Bloc Droite : Prix + Check */
+.price-section {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Espace entre le prix et le check vert */
+}
+
+.price-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* Aligne le chiffre et "Ar" à droite */
+  color: #3b82f6; 
+  font-weight: 900;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.price-value span { 
+  font-size: 0.85rem; 
+  font-weight: 700;
+}
+
+/* L'icône CheckCheck de Lucide */
+.status-icon {
+  color: #22c55e; /* Vert éclatant */
+  flex-shrink: 0;
+}
+
+.page-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot-btn {
+  min-width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  background: white;
+  padding: 0px 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.dot-btn.active {
+  background: var(--blue-primary);
+  color: white;
+  border-color: var(--blue-primary);
+}
+
+
+/* --- ÉTATS VIDES / CHARGEMENT --- */
+.state-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: var(--text-muted);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-light);
+  border-top: 4px solid var(--blue-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .header-brand { display: none;}
+  .header-filters-inline {
+    width: 400px;
+    justify-content: start;
+  }
+
+  .tarifs-grid {
+    grid-template-columns: repeat(1, 1fr);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 0.5rem;
+    width: 100%;
+    height: auto;
+  }
+  
+  .tarif-card {
+    width: 100%;          /* Prend 100% de la largeur du parent */
+    max-width: 100%;      /* Sécurité pour éviter tout débordement horizontal */
+    box-sizing: border-box; /* Inclut padding et border dans le calcul de la largeur */
+  }
+  
+  
+  .card-bg-icon svg {
+    width: 70px;
+    height: 70px;
+  }
+
+}

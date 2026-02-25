@@ -1,0 +1,72 @@
+:root {
+  /* --- COULEURS D'ACCENT ET THÈME --- */
+  --blue-primary: #2876eb;      /* Bleu principal (Boutons, icônes clés) */
+  --blue-night: #0b1f3a;        /* Fond dégradé début / Titres profonds */
+  --blue-sky: #4da6ff;          /* Fond dégradé fin / Accents vifs */
+  --primary-light: #e6f0ff;     /* Bleu très clair (Fonds de badges, sélections) */
+  
+  /* --- STATUTS --- */
+  --success: #22c55e;           /* Vert (Actif, Validé) */
+  --danger: #ef4444;            /* Rouge (Urgent, Supprimer) */
+  --glow: rgba(77, 166, 255, 0.4); /* Effet lumineux pour l'accentuation */
+
+  /* --- SURFACES ET FONDS --- */
+  --dark-transp: rgba(0, 0, 0, 0.527);             /* Blanc pur */
+  --white: #ffffff;             /* Blanc pur */
+  --bg-main: #f9fafb;           /* Fond de page neutre */
+  --bg-card: #ffffff;           /* Fond des cartes */
+  --bg-hover: #dde4eb;          /* Gris clair pour les effets de survol */
+  
+  /* --- BORDURES ET SÉPARATEURS --- */
+  --border-light: #eaecf0;      /* Bordure très fine et discrète */
+  --border-strong: #dce3ea;     /* Bordure plus marquée (Gray-border) */
+  --border-gray: #dadcdd;       /* Bordure neutre standard */
+
+  /* --- HIÉRARCHIE DU TEXTE (Du plus sombre au plus clair) --- */
+  /* 1. Titres et Prix (Contraste maximum) */
+  --text-dark: #0f172a;         /* Slate Ink : Pour une lisibilité parfaite */
+  --text-obsidian: #1a1a1a;     /* Obsidian : Noir neutre alternatif */
+
+  /* 2. Lecture principale */
+  --text-main: #1e293b;         /* Cool Gray : Texte de lecture courant */
+  
+  /* 3. Informations secondaires */
+  --text-dim: #334155;          /* Steel : Labels et titres de sections */
+
+  /* 4. Informations discrètes */
+  --text-muted: #64748b;        /* Slate Gray : Textes d'aide et dates */
+  --text-light: #94a3b8;        /* Light Steel : Filigranes et désactivés */
+
+  /* --- EFFETS ET OMBRES --- */
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.1);
+  --shadow-md: 0 4px 12px -2px rgba(16, 24, 40, 0.08);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  
+  /* Typographie : Inter avec Fallbacks système robustes */
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 
+    'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  
+  /* Rendu visuel optimal */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  
+  /* Fond dégradé fixé */
+  background: white;
+  background-attachment: fixed;
+  
+  color: var(--text-main);
+  user-select: none;
+  overflow-x: hidden;
+}
+
+code {
+  /* Police code moderne : JetBrains Mono est très lisible pour les tarifs */
+  font-family: 'JetBrains Mono', 'Fira Code', 'source-code-pro', Menlo, 
+    Monaco, Consolas, monospace;
+  font-size: 0.9em;
+}

@@ -1,0 +1,19 @@
+Structure
+src/
+ ├── main.jsx
+ ├── App.jsx
+ └── components/
+      ├── Login.jsx
+      ├── InputField.jsx
+      ├── Button.jsx
+      └── login.css
+
+
+import React from "react";
+import Login from "./components/Login";
+
+function App() {
+  return <Login />;
+}
+
+export default App;

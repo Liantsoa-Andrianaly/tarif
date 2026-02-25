@@ -1,0 +1,148 @@
+/* ====== WRAPPER ====== */
+.login-wrapper {
+  background-color: var(--white);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px; /* Réduit pour plus d'espace sur petit écran */
+}
+
+/* ====== CARD ====== */
+.login-card {
+  background: var(--white);
+  width: 100%;
+  max-width: 420px;
+  /* Utilisation de padding relatif pour le responsive */
+  padding: clamp(20px, 8vw, 40px); 
+  border-radius: 20px; /* Plus arrondi pour le look moderne */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2), 0 0 15px var(--glow);
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box; /* Crucial pour le responsive */
+}
+
+/* ====== HEADER ====== */
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Ajout du style pour ton logo que j'ai généré */
+.login-logo {
+  width: 80px;
+  height: auto;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 5px var(--blue-sky));
+}
+
+.login-header h2 {
+  margin: 0;
+  color: var(--blue-night);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.login-header p {
+  margin-top: 10px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* ====== FORM ====== */
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ====== INPUTS (Utilise tes classes existantes) ====== */
+/* Note: Assure-toi que ton composant InputField génère bien ces classes */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.input-group label {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--blue-night);
+}
+
+.input-group input {
+  padding: 14px;
+  border: 2px solid var(--border-gray); /* Bordure un peu plus épaisse */
+  border-radius: 10px;
+  font-size: 16px; /* Empêche le zoom auto sur iPhone */
+  background: var(--gray-light);
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  border-color: var(--blue-sky);
+  background: var(--white);
+  outline: none;
+  box-shadow: 0 0 12px var(--glow);
+}
+
+/* ====== BUTTON ====== */
+.primary-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  background: linear-gradient(135deg, var(--blue-sky), var(--blue-night));
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--glow);
+  filter: brightness(1.1);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+/* ====== ERREUR ====== */
+.error {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 15px;
+  border: 1px solid #fecaca;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 480px) {
+  .login-wrapper {
+    padding: 10px;
+    align-items: flex-start; /* Aligne en haut sur petit mobile si clavier ouvert */
+    padding-top: 10vh;
+  }
+  
+  .login-card {
+    border-radius: 15px;
+    padding: 25px 20px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
